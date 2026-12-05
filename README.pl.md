@@ -10,12 +10,12 @@
 
 **`nie skryptowane` · `nie renderowane` · `wyhodowane`**
 
-Mały, zamknięty świat cyfrowych istot, których jedynym dziedzictwem jest sieć neuronowa. Żadne stworzenie nie dostaje instrukcji, jak przetrwać — każde rodzi się z mózgiem ukształtowanym wyłącznie przez to, który z jego przodków *nie zdążył umrzeć*. Świat nigdy się nie resetuje. Nie zatrzymuje się, kiedy nikt na niego nie patrzy.
+Mały, zamknięty świat cyfrowych istot, których jedynym dziedzictwem jest sieć neuronowa. Żadne stworzenie nie dostaje instrukcji, jak przetrwać - każde rodzi się z mózgiem ukształtowanym wyłącznie przez to, który z jego przodków *nie zdążył umrzeć*. Świat nigdy się nie resetuje. Nie zatrzymuje się, kiedy nikt na niego nie patrzy.
 
 <p align="center">
-  <img src="docs/screenshot-wide.png" alt="Glimmerlings — żywy ekosystem, pełna populacja" width="100%" />
+  <img src="docs/screenshot-wide.png" alt="Glimmerlings - żywy ekosystem, pełna populacja" width="100%" />
 </p>
-<p align="center"><sub>Prawdziwy zrzut z działającego świata — nie makieta. Panel statystyk aktualizuje się co tick, a wykres populacji zapełnia się w miarę oglądania.</sub></p>
+<p align="center"><sub>Prawdziwy zrzut z działającego świata - nie makieta. Panel statystyk aktualizuje się co tick, a wykres populacji zapełnia się w miarę oglądania.</sub></p>
 
 ## Funkcje
 
@@ -53,7 +53,7 @@ Otwórz [`http://localhost:8080`](http://localhost:8080).
 4. Podłącz swoją domenę do tunelu w tym samym panelu.
 5. `docker compose up -d` na maszynie, która nigdy nie zasypia.
 
-Koszt symulacji jest stały niezależnie od liczby widzów — skaluje się tylko rozgłaszanie przez WebSocket, a to jest tanie.
+Koszt symulacji jest stały niezależnie od liczby widzów - skaluje się tylko rozgłaszanie przez WebSocket, a to jest tanie.
 
 ## Status projektu
 
@@ -61,24 +61,24 @@ Stabilny / niska aktywność (Stable / low activity)
 
 ## Licencja
 
-MIT — zobacz [LICENSE](LICENSE).
+MIT - zobacz [LICENSE](LICENSE).
 
 ## 🪞 punkt odniesienia
 
-Ten projekt to bezpośrednia odpowiedź na **[Bawidełko](https://en.wikipedia.org/wiki/Plaything_(Black_Mirror))** (*Plaything*) — odcinek S07E04 *Black Mirror*. Gra wideo z lat 90. okazuje się gospodarzem społeczności małych cyfrowych istot, które w świecie serialu są naprawdę żywe: nie animowane na pokaz, tylko działające umysły doświadczające własnej ciągłości.
+Ten projekt to bezpośrednia odpowiedź na **[Bawidełko](https://en.wikipedia.org/wiki/Plaything_(Black_Mirror))** (*Plaything*) - odcinek S07E04 *Black Mirror*. Gra wideo z lat 90. okazuje się gospodarzem społeczności małych cyfrowych istot, które w świecie serialu są naprawdę żywe: nie animowane na pokaz, tylko działające umysły doświadczające własnej ciągłości.
 
-Glimmerlings nie twierdzi, że jest świadomy — nikt przy zdrowych zmysłach by tak nie powiedział. To, co zapożycza z odcinka, to jedno konkretne założenie projektowe, które sprawiło, że te istoty były niepokojące, a nie tylko urocze: **zachowanie nigdy nie zostało zaprogramowane ręcznie.** Każdy ruch tutaj to wynik przejścia przez sieć neuronową, a każda taka sieć istnieje tylko dlatego, że w poprzednim pokoleniu wystarczyła, żeby nie zagłodzić się na śmierć.
+Glimmerlings nie twierdzi, że jest świadomy - nikt przy zdrowych zmysłach by tak nie powiedział. To, co zapożycza z odcinka, to jedno konkretne założenie projektowe, które sprawiło, że te istoty były niepokojące, a nie tylko urocze: **zachowanie nigdy nie zostało zaprogramowane ręcznie.** Każdy ruch tutaj to wynik przejścia przez sieć neuronową, a każda taka sieć istnieje tylko dlatego, że w poprzednim pokoleniu wystarczyła, żeby nie zagłodzić się na śmierć.
 
 ## 🧠 co znaczy tu "żywe"
 
 | | Ekosystem skryptowany | Glimmerlings |
 |---|---|---|
 | podejmowanie decyzji | `if (głodny) idźDo(jedzenie)` | przejście przez wyewoluowaną sieć neuronową |
-| co jest dziedziczone | kilka liczbowych cech | wagi sieci — cały mózg |
+| co jest dziedziczone | kilka liczbowych cech | wagi sieci - cały mózg |
 | co poprawia się w kolejnych pokoleniach | wartości cech | samo *zachowanie* |
 | gdzie to żyje | Twoja karta przeglądarki | serwer, nieprzerwanie, niezależnie od tego, czy patrzysz |
 
-Żadnego gradientu, żadnej funkcji nagrody, żadnego backpropu — to **neuroewolucja**: genom *jest* wagami sieci, mutacja to jedyne źródło nowości, a dobór naturalny to jedyny nauczyciel. To tani, szybki i uczciwy sposób, żeby "nauczyło się przetrwać" było dosłownym faktem, a nie metaforą.
+Żadnego gradientu, żadnej funkcji nagrody, żadnego backpropu - to **neuroewolucja**: genom *jest* wagami sieci, mutacja to jedyne źródło nowości, a dobór naturalny to jedyny nauczyciel. To tani, szybki i uczciwy sposób, żeby "nauczyło się przetrwać" było dosłownym faktem, a nie metaforą.
 
 <p align="center">
   <img src="docs/screenshot-closeup.png" alt="Zbliżenie na pikselowe istoty Glimmerlings szukające jedzenia" width="70%" />
@@ -87,12 +87,12 @@ Glimmerlings nie twierdzi, że jest świadomy — nikt przy zdrowych zmysłach b
 
 ## 🗺️ architektura
 
-*(diagram — patrz sekcja "🗺️ architecture" w [wersji angielskiej](README.md) — jest czysto techniczny, więc nie tłumaczę go osobno)*
+*(diagram - patrz sekcja "🗺️ architecture" w [wersji angielskiej](README.md) - jest czysto techniczny, więc nie tłumaczę go osobno)*
 
-- **`backend/`** — Node.js. Trzyma cały świat w pamięci i tyka co ~120ms: stworzenia wyczuwają otoczenie, decydują (przez swoją sieć), poruszają się, jedzą, głodują, rozmnażają się z zmutowaną kopią genomu. Rozgłasza stan do każdego podłączonego klienta przez WebSocket. Serwuje też `GET /config` — jednorazowy zrzut statycznych parametrów symulacji (kształt sieci, tempo mutacji, progi energii/reprodukcji, rozmiar świata), dzięki czemu panel techniczny na froncie pokazuje realne wartości zamiast ręcznie przepisanej, podatnej na rozjazd kopii.
-- **`frontend/`** — statyczny widok Canvas. Tylko renderuje — nigdy nie liczy symulacji. Każdy odwiedzający ogląda tę samą, żywą populację, nie prywatną kopię. Układ jest w pełni płynny: canvas świata zajmuje tyle miejsca, ile zostanie po panelach statystyk/technicznym pod nim — od telefonu po ultrapanoramiczny monitor.
-- **PostgreSQL** — pełny snapshot (pozycje, energia, genomy) co 30s, więc restart kontenera wznawia ewolucję zamiast zaczynać ją od nowa.
-- **Cloudflare Tunnel** — połączenie wyłącznie wychodzące, dzięki któremu domowy serwer jest publicznie dostępny bez otwierania jakiegokolwiek portu i bez ujawniania domowego adresu IP.
+- **`backend/`** - Node.js. Trzyma cały świat w pamięci i tyka co ~120ms: stworzenia wyczuwają otoczenie, decydują (przez swoją sieć), poruszają się, jedzą, głodują, rozmnażają się z zmutowaną kopią genomu. Rozgłasza stan do każdego podłączonego klienta przez WebSocket. Serwuje też `GET /config` - jednorazowy zrzut statycznych parametrów symulacji (kształt sieci, tempo mutacji, progi energii/reprodukcji, rozmiar świata), dzięki czemu panel techniczny na froncie pokazuje realne wartości zamiast ręcznie przepisanej, podatnej na rozjazd kopii.
+- **`frontend/`** - statyczny widok Canvas. Tylko renderuje - nigdy nie liczy symulacji. Każdy odwiedzający ogląda tę samą, żywą populację, nie prywatną kopię. Układ jest w pełni płynny: canvas świata zajmuje tyle miejsca, ile zostanie po panelach statystyk/technicznym pod nim - od telefonu po ultrapanoramiczny monitor.
+- **PostgreSQL** - pełny snapshot (pozycje, energia, genomy) co 30s, więc restart kontenera wznawia ewolucję zamiast zaczynać ją od nowa.
+- **Cloudflare Tunnel** - połączenie wyłącznie wychodzące, dzięki któremu domowy serwer jest publicznie dostępny bez otwierania jakiegokolwiek portu i bez ujawniania domowego adresu IP.
 
 ## 🧬 genom, dokładnie
 
@@ -114,4 +114,4 @@ Glimmerlings nie twierdzi, że jest świadomy — nikt przy zdrowych zmysłach b
 
 ---
 
-*Czy cokolwiek z tego liczy się jako "żywe", pozostaje — stosownie — pytaniem otwartym.*
+*Czy cokolwiek z tego liczy się jako "żywe", pozostaje - stosownie - pytaniem otwartym.*
