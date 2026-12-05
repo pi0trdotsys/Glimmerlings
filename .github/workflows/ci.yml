@@ -15,9 +15,23 @@ concurrency:
 
 jobs:
   node:
-    name: Node syntax check
+    name: Node checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: glimmerlings_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d glimmerlings_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,6 +44,11 @@ jobs:
           for f in backend/src/*.js frontend/viewer.js; do
             node --check "$f"
           done
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install --no-audit --no-fund
       - name: Run tests
         working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgres://test:test@localhost:5432/glimmerlings_test
         run: npm test
