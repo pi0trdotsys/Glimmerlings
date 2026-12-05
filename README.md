@@ -10,12 +10,12 @@
 
 **`not scripted` · `not rendered` · `grown`**
 
-A small, closed world of digital creatures whose only inheritance is a neural network. No creature is told how to survive — each one is born with a brain shaped entirely by which of its ancestors *managed not to die*. The world never resets. It doesn't pause when no one is looking at it.
+A small, closed world of digital creatures whose only inheritance is a neural network. No creature is told how to survive - each one is born with a brain shaped entirely by which of its ancestors *managed not to die*. The world never resets. It doesn't pause when no one is looking at it.
 
 <p align="center">
-  <img src="docs/screenshot-wide.png" alt="Glimmerlings — the live ecosystem, full population view" width="100%" />
+  <img src="docs/screenshot-wide.png" alt="Glimmerlings - the live ecosystem, full population view" width="100%" />
 </p>
-<p align="center"><sub>A live capture of the actual running world — not a mockup. The stats panel updates every tick; the population graph fills in as you watch.</sub></p>
+<p align="center"><sub>A live capture of the actual running world - not a mockup. The stats panel updates every tick; the population graph fills in as you watch.</sub></p>
 
 ## Features
 
@@ -53,7 +53,7 @@ Open [`http://localhost:8080`](http://localhost:8080).
 4. Attach your domain to the tunnel from the same dashboard.
 5. `docker compose up -d` on the box that never sleeps.
 
-Simulation cost stays flat regardless of viewer count — only the WebSocket broadcast scales with audience, and that's cheap.
+Simulation cost stays flat regardless of viewer count - only the WebSocket broadcast scales with audience, and that's cheap.
 
 ## Project status
 
@@ -61,24 +61,24 @@ Stable / low activity
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ## 🪞 the reference point
 
-This project is a direct answer to **[Plaything](https://en.wikipedia.org/wiki/Plaything_(Black_Mirror))** — *Black Mirror* S07E04. In it, a 1990s video game turns out to host a society of small digital beings that are, within the fiction, actually alive: not animated, not simulated for show, but running minds that experience their own continuity.
+This project is a direct answer to **[Plaything](https://en.wikipedia.org/wiki/Plaything_(Black_Mirror))** - *Black Mirror* S07E04. In it, a 1990s video game turns out to host a society of small digital beings that are, within the fiction, actually alive: not animated, not simulated for show, but running minds that experience their own continuity.
 
-Glimmerlings doesn't claim sentience — nobody sane would. What it borrows from the episode is the one design constraint that made those creatures unsettling instead of cute: **behavior that was never hand-authored.** Every movement here is the output of a neural network forward-pass, and every network exists only because it was good enough, in a prior generation, to not starve.
+Glimmerlings doesn't claim sentience - nobody sane would. What it borrows from the episode is the one design constraint that made those creatures unsettling instead of cute: **behavior that was never hand-authored.** Every movement here is the output of a neural network forward-pass, and every network exists only because it was good enough, in a prior generation, to not starve.
 
 ## 🧠 what "alive" means here
 
 | | Scripted ecosystem | Glimmerlings |
 |---|---|---|
 | decision making | `if (hungry) moveToward(food)` | forward-pass through an evolved neural net |
-| what's inherited | a few numeric traits | the network's weights — the whole brain |
+| what's inherited | a few numeric traits | the network's weights - the whole brain |
 | what improves across generations | trait values | the *behavior itself* |
 | where it lives | your browser tab | a server, continuously, whether you're watching or not |
 
-No gradient descent, no reward function, no backprop — this is **neuroevolution**: the genome *is* the network's weights, mutation is the only source of novelty, and natural selection is the only teacher. It's a cheap, fast, honest way to make "learned to survive" literally true rather than a metaphor.
+No gradient descent, no reward function, no backprop - this is **neuroevolution**: the genome *is* the network's weights, mutation is the only source of novelty, and natural selection is the only teacher. It's a cheap, fast, honest way to make "learned to survive" literally true rather than a metaphor.
 
 <p align="center">
   <img src="docs/screenshot-closeup.png" alt="Close-up of pixel-art Glimmerlings foraging on the meadow" width="70%" />
@@ -125,10 +125,10 @@ No gradient descent, no reward function, no backprop — this is **neuroevolutio
   <text x="24" y="384" style="font-family:'Courier New',monospace;font-size:11px;fill:#5b6d64;">one persistent world · zero resets · alive whether anyone is watching or not</text>
 </svg>
 
-- **`backend/`** — Node.js. Holds the entire world in memory and ticks it every ~120ms: creatures sense, decide (via their network), move, eat, starve, reproduce with a mutated copy of their genome. Broadcasts state to every connected client over WebSocket. Also serves `GET /config` — a one-time snapshot of the static simulation constants (network shape, mutation rate, energy/reproduction thresholds, world size), so the frontend's technical panel reads real values instead of a hand-copied, driftable duplicate.
-- **`frontend/`** — static Canvas viewer. Renders only — it never simulates. Every visitor watches the same live population, not a private copy. Layout is fully fluid: the world canvas claims whatever space is left after the stats/technical panels below it, on anything from a phone to an ultrawide monitor.
-- **PostgreSQL** — a full snapshot (positions, energy, genomes) every 30s, so a container restart resumes evolution instead of restarting it.
-- **Cloudflare Tunnel** — the outbound-only path that makes a home server publicly reachable without opening a single port or leaking the home IP.
+- **`backend/`** - Node.js. Holds the entire world in memory and ticks it every ~120ms: creatures sense, decide (via their network), move, eat, starve, reproduce with a mutated copy of their genome. Broadcasts state to every connected client over WebSocket. Also serves `GET /config` - a one-time snapshot of the static simulation constants (network shape, mutation rate, energy/reproduction thresholds, world size), so the frontend's technical panel reads real values instead of a hand-copied, driftable duplicate.
+- **`frontend/`** - static Canvas viewer. Renders only - it never simulates. Every visitor watches the same live population, not a private copy. Layout is fully fluid: the world canvas claims whatever space is left after the stats/technical panels below it, on anything from a phone to an ultrawide monitor.
+- **PostgreSQL** - a full snapshot (positions, energy, genomes) every 30s, so a container restart resumes evolution instead of restarting it.
+- **Cloudflare Tunnel** - the outbound-only path that makes a home server publicly reachable without opening a single port or leaking the home IP.
 
 ## 🧬 the genome, precisely
 
