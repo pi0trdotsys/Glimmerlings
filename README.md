@@ -1,153 +1,159 @@
+<div align="center">
+
 # Glimmerlings
 
-**Persistent neuroevolved digital creatures that learn to survive · Trwałe, ewoluujące neuronowo cyfrowe stworzenia, które uczą się przetrwać**
+**A small world of digital creatures steered by evolving neural networks, living on your server even when nobody is watching.**
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
+[![CI](https://github.com/pi0trdotsys/Glimmerlings/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Glimmerlings/actions/workflows/ci.yml)
+[![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)](backend/package.json)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](docker-compose.yml)
 [![License](https://img.shields.io/github/license/pi0trdotsys/Glimmerlings)](LICENSE)
-[![Node.js](https://img.shields.io/badge/runtime-node_20-3ddc84?style=flat-square&logo=node.js&logoColor=white)](backend/package.json)
-[![PostgreSQL](https://img.shields.io/badge/state-postgres_16-22d3ee?style=flat-square&logo=postgresql&logoColor=white)](docker-compose.yml)
 
-**`not scripted` · `not rendered` · `grown`**
+[**Getting started**](#getting-started) · [How it works](#how-it-works) · [Report a problem](https://github.com/pi0trdotsys/Glimmerlings/issues)
 
-A small, closed world of digital creatures whose only inheritance is a neural network. No creature is told how to survive - each one is born with a brain shaped entirely by which of its ancestors *managed not to die*. The world never resets. It doesn't pause when no one is looking at it.
+</div>
 
-<p align="center">
-  <img src="docs/screenshot-wide.png" alt="Glimmerlings - the live ecosystem, full population view" width="100%" />
-</p>
-<p align="center"><sub>A live capture of the actual running world - not a mockup. The stats panel updates every tick; the population graph fills in as you watch.</sub></p>
+Nobody wrote rules that tell these creatures how to find food. Each one is steered by its own tiny neural network, inherited from its parent with small random changes. Those that eat have offspring, and the rest disappear.
+
+You run the world on your own computer or home server and watch it in a browser. It is an experiment. What evolution has managed so far is described in [Project status](#project-status).
+
+## Screenshots
+
+| ![The live meadow with 19 creatures, the statistics panel with the population graph and the system parameters](docs/screenshot-wide.png) | ![Close-up of the pixel-art creatures; the apple marks a hungry one](docs/screenshot-closeup.png) |
+|:---:|:---:|
+| The live meadow, statistics and settings of the simulation | Close-up: the apple marks a hungry creature |
 
 ## Features
 
-- A persistent, server-authoritative world of digital creatures: it never resets and keeps running whether or not anyone is watching.
-- Behaviour comes from evolved neural networks (neuroevolution): the genome is the network's weights, mutation is the only source of novelty, selection is the only teacher.
-- Pixel-art creatures with live mood indicators (hungry, just fed, newborn).
-- Live stats panel (avg energy/age/generation, food, births/deaths) with a population sparkline.
-- Every visitor watches the same live population over WebSocket; the frontend only renders.
-- State snapshot to PostgreSQL every 30s, so a container restart resumes evolution.
-- Optional public access from a home server through a Cloudflare Tunnel (no open router ports).
-
-## Tech stack
-
-- Backend: Node.js (Express, `ws`, `pg`), run in Docker
-- Frontend: static HTML + Canvas viewer
-- Database: PostgreSQL 16
-- Docker Compose; optional Cloudflare Tunnel (`cloudflared`)
+- **Brains instead of rules.** Every move comes out of the creature's own neural network. No behaviour is written by hand.
+- **Evolution is the only teacher.** A child gets a copy of its parent's network with small random changes. There is no training and no reward function.
+- **A world that does not stop.** The simulation runs on the server, also when nobody has the page open.
+- **One world for everyone.** All visitors see the same creatures live. The page only draws what the server sends.
+- **Moods at a glance.** An apple marks a hungry creature, a heart one that has just eaten, and sparkles a newborn.
+- **Live statistics.** Population, food, energy, age, generations, births and deaths, with a graph of the last 3 minutes or so.
+- **Settings in plain view.** The panel on the page reads the real values of the simulation from the server.
+- **Survives restarts.** The creatures and their networks are saved to a database every 30 seconds and when the server shuts down.
+- **Optional access from the internet.** Cloudflare Tunnel shows the world to others without opening ports on your router.
 
 ## Getting started
 
+### Install
+
+You need Docker with Compose.
+
 ```bash
-git clone git@github.com:pi0trdotsys/Glimmerlings.git
+git clone https://github.com/pi0trdotsys/Glimmerlings.git
 cd Glimmerlings
-cp .env.example .env    # set POSTGRES_PASSWORD
-docker compose up --build
+cp .env.example .env
 ```
 
-Open [`http://localhost:8080`](http://localhost:8080).
+In `.env` replace `change-me` with your own database password. Use only letters and digits, because the password becomes part of an address. Then start the world:
 
-### Going public from a home server
+```bash
+docker compose up --build -d backend
+```
 
-1. Cloudflare Zero Trust dashboard → **Networks → Tunnels → Create a tunnel → Docker**. Copy the token.
-2. Paste it as `CLOUDFLARE_TUNNEL_TOKEN` in `.env`.
-3. In the tunnel's **Public Hostname** config, point it at `http://backend:8080` (the service name from `docker-compose.yml`).
-4. Attach your domain to the tunnel from the same dashboard.
-5. `docker compose up -d` on the box that never sleeps.
+Open <http://localhost:8080>. The word `backend` at the end matters: without it Compose also starts the Cloudflare Tunnel, which needs a token (see [Access from the internet](#access-from-the-internet)).
 
-Simulation cost stays flat regardless of viewer count - only the WebSocket broadcast scales with audience, and that's cheap.
+### Update
+
+```bash
+git pull
+docker compose up --build -d backend
+```
+
+The creatures stay in the `pgdata` volume. `docker compose down -v` deletes that volume and with it the whole world.
+
+## Access from the internet
+
+1. In the Cloudflare Zero Trust dashboard choose **Networks → Tunnels → Create a tunnel → Docker** and copy the token.
+2. Paste it into `.env` as `CLOUDFLARE_TUNNEL_TOKEN`.
+3. In the **Public Hostname** settings of the tunnel enter `http://backend:8080`. This is the name of the service from `docker-compose.yml`.
+4. Connect your domain to the tunnel in the same dashboard.
+5. Run `docker compose up --build -d` on a computer that is always on.
+
+The tunnel only makes outgoing connections, so your router needs no open ports and your home address stays hidden. The cost of the simulation does not depend on the number of viewers. Only the amount of data sent to them grows.
+
+## How it works
+
+```mermaid
+flowchart LR
+    B["Browsers: draw the world"] <-->|"WebSocket, every step"| N["Node.js server: the whole simulation"]
+    N -->|"every 30 seconds"| P[("PostgreSQL: saved creatures")]
+    B -.->|"optional, from the internet"| C["Cloudflare Tunnel"]
+    C -.-> N
+```
+
+The server keeps the world in memory and moves it forward about 8 times per second. In every step each creature looks around, decides, moves, eats and loses a little energy.
+
+| Question | Answer |
+|---|---|
+| What does a creature sense? | The direction and distance to the nearest food and the nearest neighbour, and its own energy |
+| What does it decide? | The direction and speed of its next move |
+| What does it inherit? | All 68 numbers of its parent's network. This is its genome |
+| How does the genome change? | Each number has a 12% chance of a small random change |
+| When does it have a child? | When it has enough energy, at a random moment. A child costs energy and has one parent |
+| When does it die? | When its energy runs out |
+
+If fewer than 12 creatures are left, the server adds new ones with random networks, so the world never becomes empty. The upper limit is 150. All values are set in `backend/src/simulation.js` and `backend/src/neuralNet.js`, and the server shows them at `/config`.
+
+## The idea
+
+Glimmerlings is an answer to [*Plaything*](https://en.wikipedia.org/wiki/Plaything_%28Black_Mirror%29), an episode of *Black Mirror* (S07E04). In it a video game from the 1990s turns out to be home to small digital beings that are really alive. Glimmerlings does not claim to be conscious. It borrows one rule from the episode: **nobody writes the behaviour by hand.**
+
+| | Typical simulation | Glimmerlings |
+|---|---|---|
+| How decisions are made | `if (hungry) moveToward(food)` | by the creature's own neural network |
+| What is inherited | a few numbers, such as speed | the whole network |
+| What can change over generations | those numbers | the behaviour itself |
+| Where it lives | in your browser tab | on a server, also when nobody is watching |
+
+This approach is called neuroevolution. Random changes are the only source of new behaviour, and survival is the only test. Whether any of this counts as "alive" is still an open question.
+
+## Privacy
+
+The page has no accounts, cookies or tracking, and it loads nothing from other servers. There is no sign-in either: anyone who can open the address can watch the world, but cannot change it. If you use Cloudflare Tunnel, the traffic goes through Cloudflare.
+
+## Tech stack
+
+- Node.js with Express, `ws` and `pg` on the server
+- HTML and Canvas in the browser, without frameworks and without a build step
+- PostgreSQL for the saved state
+- Docker Compose, optionally with Cloudflare Tunnel
+
+## Development
+
+| Path | What is inside |
+|---|---|
+| `backend/src/simulation.js` | the world: creatures, food and settings |
+| `backend/src/neuralNet.js` | the neural network and its random changes |
+| `backend/src/db.js` | saving and loading the creatures |
+| `backend/src/index.js` | the server: page, WebSocket, `/config` and `/health` |
+| `frontend/` | the page that draws the world |
+| `backend/test/` | tests |
+
+```bash
+cd backend
+npm install
+npm test
+```
+
+The database tests run only when `TEST_DATABASE_URL` is set. **They empty the tables, so give them a throwaway database.**
+
+To see the page, start the project with Docker. Outside Docker the server looks for it in `backend/frontend/`, and that folder does not exist in the repository.
 
 ## Project status
 
-Stable / low activity
+Stable, with little activity. Known limits:
+
+- With the current settings evolution does not get far. In three test runs, each lasting 24 hours of world time, the population stayed close to its minimum of 12 and no family line got past generation 9.
+- Food is not saved. After a restart the meadow is empty and fills up again step by step.
+- The page is only in English.
+
+Planned: children of two parents, a look inside the network of a clicked creature and, as an option, learning with gradients once evolution stops bringing progress.
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
-
-## 🪞 the reference point
-
-This project is a direct answer to **[Plaything](https://en.wikipedia.org/wiki/Plaything_(Black_Mirror))** - *Black Mirror* S07E04. In it, a 1990s video game turns out to host a society of small digital beings that are, within the fiction, actually alive: not animated, not simulated for show, but running minds that experience their own continuity.
-
-Glimmerlings doesn't claim sentience - nobody sane would. What it borrows from the episode is the one design constraint that made those creatures unsettling instead of cute: **behavior that was never hand-authored.** Every movement here is the output of a neural network forward-pass, and every network exists only because it was good enough, in a prior generation, to not starve.
-
-## 🧠 what "alive" means here
-
-| | Scripted ecosystem | Glimmerlings |
-|---|---|---|
-| decision making | `if (hungry) moveToward(food)` | forward-pass through an evolved neural net |
-| what's inherited | a few numeric traits | the network's weights - the whole brain |
-| what improves across generations | trait values | the *behavior itself* |
-| where it lives | your browser tab | a server, continuously, whether you're watching or not |
-
-No gradient descent, no reward function, no backprop - this is **neuroevolution**: the genome *is* the network's weights, mutation is the only source of novelty, and natural selection is the only teacher. It's a cheap, fast, honest way to make "learned to survive" literally true rather than a metaphor.
-
-<p align="center">
-  <img src="docs/screenshot-closeup.png" alt="Close-up of pixel-art Glimmerlings foraging on the meadow" width="70%" />
-</p>
-<p align="center"><sub>Hue drift within one gold-amber species range · 🍎 hunger marker · the decorative meadow layer.</sub></p>
-
-## 🗺️ architecture
-
-<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Glimmerlings system architecture diagram">
-  <rect x="0" y="0" width="760" height="400" rx="14" fill="#05070a" stroke="#16241c" stroke-width="1"/>
-  <text x="24" y="32" style="font-family:'Courier New',monospace;font-size:13px;letter-spacing:2px;fill:#3ddc84;">// SYSTEM ARCHITECTURE</text>
-
-  <text x="420" y="72" text-anchor="middle" style="font-size:22px;">🧠</text>
-  <text x="460" y="72" text-anchor="middle" style="font-size:22px;">🧠</text>
-  <text x="500" y="72" text-anchor="middle" style="font-size:22px;">🧠</text>
-  <text x="460" y="94" text-anchor="middle" style="font-family:'Courier New',monospace;font-size:11px;fill:#9fb8ac;">every visitor's browser</text>
-
-  <line x1="460" y1="100" x2="460" y2="148" stroke="#3ddc84" stroke-width="1.5"/>
-  <polygon points="453,140 467,140 460,150" fill="#3ddc84"/>
-  <text x="468" y="128" style="font-family:'Courier New',monospace;font-size:10px;fill:#3ddc84;">ws://</text>
-
-  <rect x="30" y="150" width="210" height="90" rx="10" fill="#0d1410" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="50" y="178" style="font-family:'Courier New',monospace;font-size:14px;fill:#eafff0;">🌐 Cloudflare Tunnel</text>
-  <text x="50" y="198" style="font-family:'Courier New',monospace;font-size:11px;fill:#9fb8ac;">no open router ports</text>
-  <text x="50" y="214" style="font-family:'Courier New',monospace;font-size:11px;fill:#9fb8ac;">home IP stays hidden</text>
-
-  <line x1="240" y1="195" x2="298" y2="195" stroke="#f59e0b" stroke-width="1.5"/>
-  <polygon points="288,188 288,202 300,195" fill="#f59e0b"/>
-  <text x="245" y="185" style="font-family:'Courier New',monospace;font-size:10px;fill:#f59e0b;">public ingress</text>
-
-  <rect x="300" y="150" width="230" height="90" rx="10" fill="#0d1410" stroke="#3ddc84" stroke-width="1.5"/>
-  <text x="320" y="178" style="font-family:'Courier New',monospace;font-size:14px;fill:#eafff0;">⚙️ Node.js engine</text>
-  <text x="320" y="198" style="font-family:'Courier New',monospace;font-size:11px;fill:#9fb8ac;">world tick · neuroevolution</text>
-  <text x="320" y="214" style="font-family:'Courier New',monospace;font-size:11px;fill:#9fb8ac;">WebSocket broadcast</text>
-
-  <line x1="415" y1="240" x2="415" y2="278" stroke="#22d3ee" stroke-width="1.5"/>
-  <polygon points="408,270 422,270 415,280" fill="#22d3ee"/>
-  <text x="425" y="264" style="font-family:'Courier New',monospace;font-size:10px;fill:#22d3ee;">snapshot</text>
-
-  <rect x="300" y="280" width="230" height="80" rx="10" fill="#0d1410" stroke="#22d3ee" stroke-width="1.5"/>
-  <text x="320" y="306" style="font-family:'Courier New',monospace;font-size:14px;fill:#eafff0;">🗄️ PostgreSQL</text>
-  <text x="320" y="324" style="font-family:'Courier New',monospace;font-size:11px;fill:#9fb8ac;">genomes · population · every 30s</text>
-
-  <text x="24" y="384" style="font-family:'Courier New',monospace;font-size:11px;fill:#5b6d64;">one persistent world · zero resets · alive whether anyone is watching or not</text>
-</svg>
-
-- **`backend/`** - Node.js. Holds the entire world in memory and ticks it every ~120ms: creatures sense, decide (via their network), move, eat, starve, reproduce with a mutated copy of their genome. Broadcasts state to every connected client over WebSocket. Also serves `GET /config` - a one-time snapshot of the static simulation constants (network shape, mutation rate, energy/reproduction thresholds, world size), so the frontend's technical panel reads real values instead of a hand-copied, driftable duplicate.
-- **`frontend/`** - static Canvas viewer. Renders only - it never simulates. Every visitor watches the same live population, not a private copy. Layout is fully fluid: the world canvas claims whatever space is left after the stats/technical panels below it, on anything from a phone to an ultrawide monitor.
-- **PostgreSQL** - a full snapshot (positions, energy, genomes) every 30s, so a container restart resumes evolution instead of restarting it.
-- **Cloudflare Tunnel** - the outbound-only path that makes a home server publicly reachable without opening a single port or leaking the home IP.
-
-## 🧬 the genome, precisely
-
-- **inputs** → direction/distance to nearest food, current energy, direction/distance to nearest neighbor
-- **outputs** → movement vector
-- **genome** → the network's weights, flattened into one array
-- **reproduction** → copy parent genome → mutate → done (asexual, for now)
-- **selection** → genomes that keep their creature fed and un-eaten-by-nothing get to reproduce; the rest simply stop appearing in the next broadcast
-
-## 🧭 roadmap
-
-- [x] neuroevolved brains replacing hand-coded behavior
-- [x] persistent, server-authoritative world
-- [x] pixel-art creatures with live mood indicators (🍎 hungry · ❤️ just fed · ✨ newborn)
-- [ ] two-parent crossover, not just mutation
-- [x] a live stats panel (avg energy/age/generation, food, births/deaths) with a population sparkline
-- [ ] click a creature → inspect its genome live
-- [ ] optional gradient-based RL path once neuroevolution plateaus
-
----
-
-*Whether any of this counts as "alive" is, appropriately, still an open question.*
+[MIT](LICENSE). The creature is a simple pixel drawing made in the code, not a copy of a character from the series.
