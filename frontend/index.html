@@ -80,9 +80,114 @@
     font-size: 10px; letter-spacing: 1px; color: var(--label);
     text-transform: uppercase; margin-bottom: 4px;
   }
+
+  .studio {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 0 12px 14px; color: var(--label);
+    font: 11px/1 'Courier New', monospace;
+  }
+  .studio svg {
+    width: 24px; height: 18px;
+    fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Start screen: a creature puts itself together, hops to a berry and eats
+     it. Hidden until its script shows it, and CSS alone takes it away after
+     0.9 s, so an error in a script cannot leave it over the meadow. */
+  #splash {
+    display: none; position: fixed; inset: 0; z-index: 10; background: var(--bg);
+    animation: splash-out .16s .74s ease-in both;
+  }
+  #splash.on { display: grid; place-items: center; }
+  #splash .scene { width: 252px; height: 180px; overflow: visible; shape-rendering: crispEdges; }
+  @media (min-width: 700px) { #splash .scene { width: 336px; height: 240px; } }
+  #splash .meadow { transform-origin: 10.5px 12px; animation: splash-grow .22s ease-out both; }
+  #splash .row { animation: splash-row .16s ease-out both; }
+  #splash .row:nth-child(even) { --from: -9px; }
+  #splash .eyes { transform-origin: 10.5px 7px; animation: splash-eyes .1s .26s ease-out both; }
+  #splash .creature { transform-origin: 10.5px 11px; animation: splash-hop .28s .34s ease-in-out both; }
+  #splash .berry { transform-origin: 17.5px 9.5px; animation: splash-eaten .08s .56s ease-in both; }
+  #splash .heart { transform-origin: 12.5px 1px; animation: splash-heart .16s .57s ease-out both; }
+  #splash .studio {
+    position: absolute; bottom: calc(32px + env(safe-area-inset-bottom)); padding: 0;
+    color: var(--text); font-size: 14px; animation: splash-studio .3s .1s ease-out both;
+  }
+  #splash .studio svg { width: 32px; height: 24px; }
+  @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes splash-grow { from { opacity: 0; transform: scaleX(0); } }
+  @keyframes splash-row { from { opacity: 0; transform: translateX(var(--from, 9px)); } }
+  @keyframes splash-eyes { from { transform: scaleY(0); } }
+  @keyframes splash-hop {
+    20% { transform: scale(1.1, .86); }
+    55% { transform: translate(1.2px, -2.4px) scale(.95, 1.07); }
+    88% { transform: translate(2px, 0) scale(1.09, .88); }
+    100% { transform: translate(2px, 0); }
+  }
+  @keyframes splash-eaten { to { opacity: 0; transform: scale(0); } }
+  @keyframes splash-heart {
+    from { opacity: 0; transform: translateY(1.6px) scale(.3); }
+    65% { opacity: 1; transform: translateY(-.3px) scale(1.2); }
+  }
+  @keyframes splash-studio { from { opacity: 0; transform: translateY(6px); } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="studio-mark" viewBox="136 122 240 180"><path stroke-width="14" d="M190 130q-22 0-22 22v38q0 22-22 22 22 0 22 22v38q0 22 22 22M322 130q22 0 22 22v38q0 22 22 22-22 0-22 22v38q0 22-22 22"/><path stroke-width="13" d="M204 275V155l104 120V155"/><circle cx="308" cy="285" r="10" fill="currentColor" stroke="none"/></symbol></svg>
+
+<div id="splash" aria-hidden="true">
+  <!-- One unit is one pixel of the creature sprite from viewer.js. -->
+  <svg class="scene" viewBox="0 0 21 15">
+    <g class="meadow">
+      <path fill="#204a2a" d="M0 11h21v3H0z"/>
+      <path fill="#2a5f36" d="M2 11h3v1H2zM9 11h2v1H9zM15 11h4v1h-4zM6 12h3v1H6zM13 12h3v1h-3zM1 13h2v1H1zM10 13h4v1h-4z"/>
+      <path fill="#18371f" d="M6 11h2v1H6zM0 12h3v1H0zM17 12h3v1h-3zM5 13h3v1H5zM16 13h3v1h-3z"/>
+      <path fill="#4f9440" d="M1 10h.4v1H1zM3.4 10.4h.4v.6h-.4zM19.2 10h.4v1h-.4zM4.4 12.2h.4v.8h-.4zM11.6 12.2h.4v.8h-.4zM18.4 13.2h.4v.8h-.4z"/>
+    </g>
+    <g class="berry">
+      <path fill="#c23b3b" d="M17 8h1v1h1v1h-1v1h-1v-1h-1V9h1z"/>
+      <path fill="#7d2424" d="M17 9h1v1h-1z"/>
+      <path fill="#3f8a3f" d="M17 7h.6v1H17z"/>
+    </g>
+    <g class="creature">
+      <g fill="#f0c94c">
+        <path class="row" style="animation-delay:.16s" d="M8 2h1v1H8zM12 2h1v1h-1z"/>
+        <path class="row" style="animation-delay:.14s" d="M7 3h3v1H7zM11 3h3v1h-3z"/>
+        <path class="row" style="animation-delay:.12s" d="M7 4h7v1H7z"/>
+        <path class="row" style="animation-delay:.1s" d="M6 5h9v1H6z"/>
+        <path class="row" style="animation-delay:.08s" d="M6 6h9v1H6z"/>
+        <path class="row" style="animation-delay:.06s" d="M6 7h9v1H6z"/>
+        <path class="row" style="animation-delay:.04s" d="M6 8h9v1H6z"/>
+        <path class="row" style="animation-delay:.02s" d="M7 9h7v1H7z"/>
+        <path class="row" fill="#d9ab35" d="M8 10h5v1H8z"/>
+      </g>
+      <g class="eyes"><path fill="#fdfdf6" d="M8 6h1v1H8zM12 6h1v1h-1z"/><path fill="#231a10" d="M8 7h1v1H8zM12 7h1v1h-1z"/></g>
+    </g>
+    <path class="heart" fill="#ff5a6e" d="M11.5-.5h.5V0h.5v.5h.5V0h.5v-.5h.5V0h.5v1h-.5v.5h-.5V2H13v.5h-.5V2H12v-.5h-.5V1H11V0h.5z"/>
+  </svg>
+  <div class="studio"><svg><use href="#studio-mark"/></svg>NullPointer Studio</div>
+</div>
+<script>
+// Once per tab. The page starts underneath at the same time; a click or a key closes the start screen at once.
+(() => {
+  const splash = document.getElementById('splash');
+  const key = 'glimmerlings.splash';
+  try {
+    if (sessionStorage.getItem(key)) return splash.remove();
+    sessionStorage.setItem(key, '1');
+  } catch { /* storage is blocked: show it on every load */ }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return splash.remove();
+
+  const close = () => {
+    splash.remove();
+    removeEventListener('keydown', close, true);
+  };
+  splash.addEventListener('animationend', (event) => { if (event.target === splash) close(); });
+  splash.addEventListener('click', close);
+  addEventListener('keydown', close, true);
+  splash.classList.add('on');
+})();
+</script>
+
 <div id="app">
   <div id="stage">
     <canvas id="world"></canvas>
@@ -157,6 +262,8 @@
       </div>
     </section>
   </div>
+
+  <footer class="studio"><svg aria-hidden="true"><use href="#studio-mark"/></svg>NullPointer Studio</footer>
 </div>
 <script src="viewer.js"></script>
 </body>
