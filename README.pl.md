@@ -21,7 +21,7 @@ Nikt nie napisał tym stworzeniom reguł, jak szukać jedzenia. Każdym kieruje 
 
 ## Zrzuty ekranu
 
-| ![Łąka na żywo z 19 stworzeniami, panel statystyk z wykresem populacji i parametry systemu](docs/screenshot-wide.png) | ![Zbliżenie na pikselowe stworzenia; jabłko oznacza głodne](docs/screenshot-closeup.png) |
+| ![Łąka na żywo ze stworzeniami, panel statystyk z wykresem populacji i parametry systemu](docs/screenshot-wide.pl.png) | ![Zbliżenie na pikselowe stworzenia; jabłko oznacza głodne](docs/screenshot-closeup.png) |
 |:---:|:---:|
 | Łąka na żywo, statystyki i ustawienia symulacji | Zbliżenie: jabłko oznacza głodne stworzenie |
 
@@ -34,6 +34,7 @@ Nikt nie napisał tym stworzeniom reguł, jak szukać jedzenia. Każdym kieruje 
 - **Nastrój na pierwszy rzut oka.** Jabłko oznacza głodne stworzenie, serce takie, które właśnie zjadło, a iskierki nowo narodzone.
 - **Statystyki na żywo.** Populacja, jedzenie, energia, wiek, pokolenia, narodziny i śmierci, z wykresem z ostatnich mniej więcej 3 minut.
 - **Ustawienia na widoku.** Panel na stronie czyta z serwera prawdziwe wartości symulacji.
+- **Po polsku i po angielsku.** Strona używa języka przeglądarki, a zmienisz go na dole strony.
 - **Przetrwa restart.** Stworzenia i ich sieci zapisują się w bazie danych co 30 sekund i przy zamykaniu serwera.
 - **Opcjonalny dostęp z internetu.** Cloudflare Tunnel pokaże świat innym bez otwierania portów na routerze.
 
@@ -114,7 +115,7 @@ Takie podejście nazywa się neuroewolucją. Losowe zmiany są jedynym źródłe
 
 ## Prywatność
 
-Strona nie ma kont, ciasteczek ani śledzenia i nie wczytuje niczego z innych serwerów. Nie ma też logowania: każdy, kto może otworzyć adres, może oglądać świat, ale nie może go zmienić. Jeśli używasz Cloudflare Tunnel, ruch przechodzi przez Cloudflare.
+Strona nie ma kont, ciasteczek ani śledzenia i nie wczytuje niczego z innych serwerów. Jeśli wybierzesz język, zapamięta go Twoja przeglądarka. Nie ma też logowania: każdy, kto może otworzyć adres, może oglądać świat, ale nie może go zmienić. Jeśli używasz Cloudflare Tunnel, ruch przechodzi przez Cloudflare.
 
 ## Technologie
 
@@ -132,6 +133,7 @@ Strona nie ma kont, ciasteczek ani śledzenia i nie wczytuje niczego z innych se
 | `backend/src/db.js` | zapis i wczytywanie stworzeń |
 | `backend/src/index.js` | serwer: strona, WebSocket, `/config` i `/health` |
 | `frontend/` | strona, która rysuje świat |
+| `frontend/i18n.js` | wszystkie teksty strony po polsku i angielsku |
 | `backend/test/` | testy |
 
 ```bash
@@ -150,7 +152,6 @@ Projekt stabilny, rzadko zmieniany. Znane ograniczenia:
 
 - Ewolucja na razie osiąga niewiele. W trzech próbach, po 24 godziny czasu świata każda, populacja trzymała się blisko minimum, czyli 12, a żadna linia nie wyszła poza 9. pokolenie. Prawdopodobna przyczyna: sieci dostają kierunek do jedzenia jako bardzo małą liczbę, więc prawie na niego nie reagują.
 - Jedzenie nie jest zapisywane. Po restarcie łąka jest pusta i zapełnia się krok po kroku.
-- Strona jest tylko po angielsku.
 
 W planach: dzieci dwojga rodziców, podgląd sieci klikniętego stworzenia oraz, opcjonalnie, uczenie gradientowe, gdy ewolucja przestanie przynosić postępy.
 

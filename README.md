@@ -34,6 +34,7 @@ You run the world on your own computer or home server and watch it in a browser.
 - **Moods at a glance.** An apple marks a hungry creature, a heart one that has just eaten, and sparkles a newborn.
 - **Live statistics.** Population, food, energy, age, generations, births and deaths, with a graph of the last 3 minutes or so.
 - **Settings in plain view.** The panel on the page reads the real values of the simulation from the server.
+- **In Polish and English.** The page follows the language of your browser, and you can switch it at the bottom of the page.
 - **Survives restarts.** The creatures and their networks are saved to a database every 30 seconds and when the server shuts down.
 - **Optional access from the internet.** Cloudflare Tunnel shows the world to others without opening ports on your router.
 
@@ -114,7 +115,7 @@ This approach is called neuroevolution. Random changes are the only source of ne
 
 ## Privacy
 
-The page has no accounts, cookies or tracking, and it loads nothing from other servers. There is no sign-in either: anyone who can open the address can watch the world, but cannot change it. If you use Cloudflare Tunnel, the traffic goes through Cloudflare.
+The page has no accounts, cookies or tracking, and it loads nothing from other servers. If you choose a language, your browser remembers it. There is no sign-in either: anyone who can open the address can watch the world, but cannot change it. If you use Cloudflare Tunnel, the traffic goes through Cloudflare.
 
 ## Tech stack
 
@@ -132,6 +133,7 @@ The page has no accounts, cookies or tracking, and it loads nothing from other s
 | `backend/src/db.js` | saving and loading the creatures |
 | `backend/src/index.js` | the server: page, WebSocket, `/config` and `/health` |
 | `frontend/` | the page that draws the world |
+| `frontend/i18n.js` | all texts of the page in Polish and English |
 | `backend/test/` | tests |
 
 ```bash
@@ -150,7 +152,6 @@ Stable, with little activity. Known limits:
 
 - Evolution does not get far yet. In three test runs, each lasting 24 hours of world time, the population stayed close to its minimum of 12 and no family line got past generation 9. The probable cause: the networks receive the direction to food as a very small number, so they hardly react to it.
 - Food is not saved. After a restart the meadow is empty and fills up again step by step.
-- The page is only in English.
 
 Planned: children of two parents, a look inside the network of a clicked creature and, as an option, learning with gradients once evolution stops bringing progress.
 

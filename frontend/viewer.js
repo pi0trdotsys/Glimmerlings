@@ -258,9 +258,9 @@ function formatWorldAge(tick) {
   const h = Math.floor(totalSeconds / 3600);
   const m = Math.floor((totalSeconds % 3600) / 60);
   const s = totalSeconds % 60;
-  if (h > 0) return `${h}h ${m}m`;
-  if (m > 0) return `${m}m ${s}s`;
-  return `${s}s`;
+  if (h > 0) return tr('age_hours', { h, m });
+  if (m > 0) return tr('age_minutes', { m, s });
+  return tr('age_seconds', { s });
 }
 
 // Technical panel: fetched once from the backend's single source of
@@ -287,44 +287,60 @@ const techEl = {
   foodSpawn: document.getElementById('t-foodspawn'),
 };
 
+let config = null;
+
 async function loadConfig() {
   try {
     const res = await fetch('/config');
-    const cfg = await res.json();
-
-    techEl.arch.textContent = `${cfg.network.inputs} → ${cfg.network.hidden} → ${cfg.network.outputs}`;
-    techEl.genome.textContent = `${cfg.network.genomeSize} weights`;
-    techEl.mutRate.textContent = `${Math.round(cfg.network.mutationRate * 100)}% / weight`;
-    techEl.mutStr.textContent = `±${cfg.network.mutationStrength}`;
-
-    techEl.world.textContent = `${cfg.world.width} × ${cfg.world.height}`;
-    techEl.tick.textContent = `${cfg.tickIntervalMs}ms (~${(1000 / cfg.tickIntervalMs).toFixed(1)}/s)`;
-    techEl.popBounds.textContent = `${cfg.population.min} – ${cfg.population.max}`;
-    techEl.speed.textContent = `${cfg.movement.maxSpeed}/tick`;
-
-    techEl.startEnergy.textContent = cfg.energy.start;
-    techEl.decay.textContent = `−${cfg.energy.decayPerTick}`;
-    techEl.eat.textContent = `+${cfg.energy.gainOnEat}`;
-    techEl.eatRadius.textContent = `${cfg.food.eatRadius}px`;
-    techEl.reproThresh.textContent = `${cfg.energy.reproduceThreshold} energy`;
-    techEl.reproCost.textContent = cfg.energy.reproduceCost;
-    techEl.reproChance.textContent = `${Math.round(cfg.energy.reproduceChancePerTick * 100)}% / tick`;
-
-    techEl.foodCap.textContent = cfg.food.cap;
-    techEl.foodInit.textContent = cfg.food.initial;
-    techEl.foodSpawn.textContent = `${Math.round(cfg.food.spawnChance * 100)}% / tick`;
+    config = await res.json();
+    showConfig();
   } catch (err) {
     console.error('Failed to load /config', err);
   }
 }
+
+function showConfig() {
+  if (!config) return;
+  const { network, world, population, movement, energy, food, tickIntervalMs } = config;
+
+  techEl.arch.textContent = `${network.inputs} → ${network.hidden} → ${network.outputs}`;
+  techEl.genome.textContent = tr('weights', { n: network.genomeSize });
+  techEl.mutRate.textContent = tr('per_weight', { n: Math.round(network.mutationRate * 100) });
+  techEl.mutStr.textContent = `±${num(network.mutationStrength)}`;
+
+  techEl.world.textContent = `${world.width} × ${world.height}`;
+  techEl.tick.textContent = tr('tick_interval_value', { ms: tickIntervalMs, rate: num(1000 / tickIntervalMs, 1) });
+  techEl.popBounds.textContent = `${population.min} – ${population.max}`;
+  techEl.speed.textContent = tr('speed_value', { n: movement.maxSpeed });
+
+  techEl.startEnergy.textContent = num(energy.start);
+  techEl.decay.textContent = `−${num(energy.decayPerTick)}`;
+  techEl.eat.textContent = `+${num(energy.gainOnEat)}`;
+  techEl.eatRadius.textContent = tr('pixels', { n: food.eatRadius });
+  techEl.reproThresh.textContent = tr('energy_value', { n: energy.reproduceThreshold });
+  techEl.reproCost.textContent = num(energy.reproduceCost);
+  techEl.reproChance.textContent = tr('per_tick', { n: Math.round(energy.reproduceChancePerTick * 100) });
+
+  techEl.foodCap.textContent = num(food.cap);
+  techEl.foodInit.textContent = num(food.initial);
+  techEl.foodSpawn.textContent = tr('per_tick', { n: Math.round(food.spawnChance * 100) });
+}
 loadConfig();
+
+// The status line keeps its key, so changing the language translates it too.
+function setStatus(key) {
+  if (el.status.dataset.i18n === key) return;
+  el.status.dataset.i18n = key;
+  el.status.textContent = tr(key);
+}
+addEventListener('glimmerlings:language', showConfig);
 
 function connect() {
   const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
   const ws = new WebSocket(`${protocol}://${location.host}`);
 
   ws.onopen = () => {
-    el.status.textContent = 'connected';
+    setStatus('connected');
   };
   ws.onmessage = (event) => {
     const data = JSON.parse(event.data);
@@ -337,7 +353,7 @@ function connect() {
     }
   };
   ws.onclose = () => {
-    el.status.textContent = 'disconnected — retrying in 2s…';
+    setStatus('disconnected');
     setTimeout(connect, 2000);
   };
   ws.onerror = () => ws.close();
@@ -381,12 +397,12 @@ function updateStats() {
   const avgAge = creatures.reduce((sum, c) => sum + c.age, 0) / n;
   const avgGen = creatures.reduce((sum, c) => sum + c.generation, 0) / n;
 
-  el.status.textContent = 'connected';
+  setStatus('connected');
   el.tick.textContent = latest.tick;
   el.pop.textContent = latest.creatures.length;
   el.food.textContent = latest.food.length;
   el.bestGen.textContent = latest.stats.bestGeneration;
-  el.avgGen.textContent = avgGen.toFixed(1);
+  el.avgGen.textContent = num(avgGen, 1);
   el.avgEnergy.textContent = Math.round(avgEnergy);
   el.avgAge.textContent = Math.round(avgAge);
   el.born.textContent = latest.stats.totalBorn;

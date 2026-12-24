@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const express = require('express');
@@ -48,6 +49,14 @@ async function main() {
       ...sim.getConfig(),
     })
   );
+
+  // Read once at the start, so an unknown address never touches the disk. Only the Docker image has the
+  // frontend next to the backend; without it Express answers with its own 404.
+  const notFoundFile = path.join(__dirname, '..', 'frontend', '404.html');
+  if (fs.existsSync(notFoundFile)) {
+    const notFoundPage = fs.readFileSync(notFoundFile, 'utf8');
+    app.use((_req, res) => res.status(404).type('html').send(notFoundPage));
+  }
 
   const server = http.createServer(app);
   const wss = new WebSocketServer({ server });
