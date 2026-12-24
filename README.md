@@ -148,7 +148,7 @@ To see the page, start the project with Docker. Outside Docker the server looks 
 
 Stable, with little activity. Known limits:
 
-- With the current settings evolution does not get far. In three test runs, each lasting 24 hours of world time, the population stayed close to its minimum of 12 and no family line got past generation 9.
+- Evolution does not get far yet. In three test runs, each lasting 24 hours of world time, the population stayed close to its minimum of 12 and no family line got past generation 9. The probable cause: the networks receive the direction to food as a very small number, so they hardly react to it.
 - Food is not saved. After a restart the meadow is empty and fills up again step by step.
 - The page is only in English.
 

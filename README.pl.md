@@ -148,7 +148,7 @@ Testy bazy danych działają tylko wtedy, gdy ustawisz `TEST_DATABASE_URL`. **Op
 
 Projekt stabilny, rzadko zmieniany. Znane ograniczenia:
 
-- Przy obecnych ustawieniach ewolucja osiąga niewiele. W trzech próbach, po 24 godziny czasu świata każda, populacja trzymała się blisko minimum, czyli 12, a żadna linia nie wyszła poza 9. pokolenie.
+- Ewolucja na razie osiąga niewiele. W trzech próbach, po 24 godziny czasu świata każda, populacja trzymała się blisko minimum, czyli 12, a żadna linia nie wyszła poza 9. pokolenie. Prawdopodobna przyczyna: sieci dostają kierunek do jedzenia jako bardzo małą liczbę, więc prawie na niego nie reagują.
 - Jedzenie nie jest zapisywane. Po restarcie łąka jest pusta i zapełnia się krok po kroku.
 - Strona jest tylko po angielsku.
 
