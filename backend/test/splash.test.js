@@ -6,11 +6,12 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '..', '..', 'frontend', 'index.html'), 'utf8');
 
-// Runs the start screen's own script from index.html against a minimal page.
-function open({ storage = new Map(), blocked = false, reduced = false } = {}) {
-  const inline = /<script>([\s\S]*?)<\/script>/.exec(html);
-  assert.ok(inline, 'index.html has no start screen script');
+// The start screen's own script: the only inline script right after its markup.
+const start = html.indexOf('<script>', html.indexOf('<div id="splash"')) + '<script>'.length;
+const script = html.slice(start, html.indexOf('</script>', start));
 
+// Runs that script against a minimal page.
+function open({ storage = new Map(), blocked = false, reduced = false } = {}) {
   const listeners = { splash: {}, window: {} };
   const splash = {
     shown: false,
@@ -34,7 +35,7 @@ function open({ storage = new Map(), blocked = false, reduced = false } = {}) {
       };
     },
   });
-  vm.runInNewContext(inline[1], page);
+  vm.runInNewContext(script, page);
   return { splash, listeners };
 }
 
