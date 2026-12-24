@@ -32,11 +32,20 @@ test('every plural text has all the forms its language needs', () => {
   }
 });
 
+/** The page without everything between `start` and `end`; only for reading our own files in this test. */
+function without(html, start, end) {
+  const [before, ...rest] = html.split(start);
+  return before + rest.map((part) => part.slice(part.indexOf(end) + end.length)).join('');
+}
+
 test('the pages carry the English texts, and no text without a key', () => {
   // Names stay the same in every language; the values are filled in by viewer.js.
   const names = new Set(['NullPointer Studio', 'Polski', 'English', '/config', '●', '⚙', '–']);
   for (const page of pages) {
-    const html = read(page).replace(/<!--[\s\S]*?-->|<(style|script|svg)\b[\s\S]*?<\/\1>/g, '');
+    let html = read(page);
+    for (const [start, end] of [['<!--', '-->'], ['<style', '</style>'], ['<script', '</script>'], ['<svg', '</svg>']]) {
+      html = without(html, start, end);
+    }
     for (const [, tag, text] of html.matchAll(/<([^<>]+)>([^<>]+)/g)) {
       const shown = text.trim().replaceAll('&amp;', '&');
       if (!shown || names.has(shown)) continue;

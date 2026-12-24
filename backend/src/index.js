@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const express = require('express');
@@ -49,9 +50,9 @@ async function main() {
     })
   );
 
-  app.use((_req, res, next) =>
-    res.status(404).sendFile(path.join(__dirname, '..', 'frontend', '404.html'), (err) => err && next())
-  );
+  // Read once at the start, so an unknown address never touches the disk.
+  const notFoundPage = fs.readFileSync(path.join(__dirname, '..', 'frontend', '404.html'), 'utf8');
+  app.use((_req, res) => res.status(404).type('html').send(notFoundPage));
 
   const server = http.createServer(app);
   const wss = new WebSocketServer({ server });
