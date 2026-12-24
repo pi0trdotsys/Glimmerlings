@@ -49,6 +49,10 @@ async function main() {
     })
   );
 
+  app.use((_req, res, next) =>
+    res.status(404).sendFile(path.join(__dirname, '..', 'frontend', '404.html'), (err) => err && next())
+  );
+
   const server = http.createServer(app);
   const wss = new WebSocketServer({ server });
 

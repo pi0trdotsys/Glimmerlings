@@ -41,7 +41,7 @@ jobs:
           node-version: 20
       - name: Check JavaScript syntax
         run: |
-          for f in backend/src/*.js frontend/viewer.js; do
+          for f in backend/src/*.js frontend/*.js; do
             node --check "$f"
           done
       - name: Install backend dependencies
